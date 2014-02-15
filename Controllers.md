@@ -7,7 +7,7 @@ Creating a controller is starts by creating a file in your `/application/control
 ```xquery
 xquery version "1.0-ml";
 (:Define your namespace and controller name:)
-module namespace controller = **"http://myapp/demo/**controller/**default**";
+module namespace controller = "http://myapp/demo/controller/my-controller-name";
 (:Required Imports:)
 import module namespace request = "http://xquerrail.com/request"
     at "/_framework/request.xqy";
@@ -18,3 +18,16 @@ import module namespace response = "http://xquerrail.com/response"
 declare function controller:index() {...};
 declare function controller:get() {...};
 declare function controller:delete() {...};
+```
+
+##Accessing Request Methods
+
+[TODO]
+
+##Writing Response output
+
+[TODO]
+
+##Extending/Overriding Scaffolded Controllers.
+
+[TODO]
