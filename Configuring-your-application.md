@@ -22,6 +22,26 @@ The first thing you will want to do is establish the default behavior of your XQ
 ##Structuring your Application Directory
 It is important to establish a property application directory structure in order for XQuerrail to route calls appropriately to your application.  The following outlines the directory structure required by a xquerrail applicaton.
 
+The default configuration of XQuerrail is as follows:
+```
+
+ /src/
+   /_config/
+   /_framework/
+   /demo/
+   /myapplication/
+     /controller/
+     /domains/
+     /models/
+     /tags/
+     /templates/ 
+     /views/
+  /resources/
+ 
+```
+
+###Defining the application structure
+
 `/your-application-directory/`
 
   `/controller/`[Required] - Contains all controllers for your application.  XQuerrail will look into this directory when routing calls to your application.
