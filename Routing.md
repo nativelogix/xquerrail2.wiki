@@ -57,8 +57,9 @@ Controller routes enable URLS to be routed to controller actions.  A controller 
 Optionally you can specify that a route can match a given pattern but be constrained by the method type of the request. So the same url can matched but only if a route specifies the `@method` attribute then that route is selected over a route that matches but does not match the method parameter.
 
 Consider the following route configuration to provide a rest based approach to creating/updating/deleting a resource.  Lets say that we want to map our controllers to use the same uri but vary the http-method to define what action is called.  When creating the uri we want our urls to be 
-```
-/countries/CA[GET] - Calls the get action for the countries whose ID is CA
+
+`/countries/CA[GET]` - Calls the get action for the countries whose ID is CA
+
 ```xml
 <route id="restful-get" pattern="^/(\i\c*[^/])/(\w+)$" method="get">
   <default key="_controller">demo:$1:get:xml</default>  
@@ -74,8 +75,8 @@ Consider the following route configuration to provide a rest based approach to c
 </route>
 ```
 
+```xml
 /countries/CA[DELETE] - Deletes the country whose ID is CA from database.
- ```xml
 <route id="restful-get" pattern="^/(\i\c*[^/])/(\w+)$" method="delete">
   <default key="_controller">demo:$1:delete:xml</default>  
   <param key="id">$1</param>    
