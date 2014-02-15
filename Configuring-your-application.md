@@ -19,14 +19,20 @@ The first thing you will want to do is establish the default behavior of your XQ
 `<stylesheet-directory value="..."/>` - Configures the location of your application specific css files.  
 `<default-template value="..."/>` - Configures the default template used to when a template is not specified by your controllers or the `<default-template>` in the /config/default-template
 
-##Structuring Your application directory
+##Structuring your Application Directory
 It is important to establish a property application directory structure in order for XQuerrail to route calls appropriately to your application.  The following outlines the directory structure required by a xquerrail applicaton.
 
-`/your-applicaton-directory/`
-  `/controller/` - Contains all controllers for your application.  XQuerrail will look into this directory when routing calls to your application.
-  `/domains/` - Contains all domain configuration. The `application-domain.xml` is required if using any dynamic scaffolding features in XQuerrail.
+`/your-application-directory/`
+
+  `/controller/`[Required] - Contains all controllers for your application.  XQuerrail will look into this directory when routing calls to your application.
+
+  `/domains/`[Required] - Contains all domain configuration. The `application-domain.xml` is required if using any dynamic scaffolding features in XQuerrail.
+
   `/resources/` - While note specifically required ,the resource directory should match your naming conventions for your public /resources/ directory.  
-  `/tags/` - Contains all the custom tags for your application.  Tags provides a mechanism to create your own custom tab libraries used in your templates and views.
-  `/templates/` - Contains all the templates specified for your applications.
-  `/views/` - Is the directory where your application views will be maintained. The convention for creating views are based on the names of your controllers.  So if you defined a controller named foo then you will create a folder called `/your-application/views/foo/`.  
+
+  `/tags/`[Required] - Contains all the custom tags for your application.  Tags provides a mechanism to create your own custom tab libraries used in your templates and views.
+
+  `/templates/`[Required] - Contains all the templates specified for your applications.
+
+  `/views/`[Required] - Is the directory where your application views will be maintained. The convention for creating views are based on the names of your controllers.  So if you defined a controller named foo then you will create a folder called `/your-application/views/foo/`.  
  
