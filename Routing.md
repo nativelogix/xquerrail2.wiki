@@ -18,42 +18,62 @@ Resource routes can be thought of as a passthrough routing for things like image
 
 ##Options for configuring resource routes
 
-###<to/>
+###to 
 
-`<to>/path-to-actual-resource</to>` - Takes the current matched route in the pattern and calls the to endpoint.  This allows you to hide where an actual url is located to the given resource.
+`<to>/path-to-actual-resource</to>` - Takes the current matched route in the pattern and calls the to endpoint.  This allows you to hide where an actual url is located to the given resource. The following route makes the call to the `/_framework/initialize` module relative to the root directory of your application.  
 
 ```xml
-[Example Here]
+http://yourhost:port/initialize
+  <route id="_initialize" pattern="initialize.xqy" is-resource="true">
+      <to>/_framework/initialize.xqy</to>
+   </route>
 ```
 
-###<prepend/>
+###prepend
 
 `<prepend>/prepended-path</prepend>` - takes the value of the matched uri and prepends the value to the original uri.
 
 ```xml
-[Example Here]
+  <route id="_initialize" pattern="/favicon.ico" is-resource="true">
+      <prepend>/resources/</prepend>
+   </route>
 ```
 
-###<replace match="..."/>
+###replace
+
+The replace element matches a pattern specified by the @match attribute and replaces it with the value specified in the `<replace>...</replace>` element text.  The following example matches uri that matches `/public/images/` and rewrites the output to `/public/img/`
 
 `<replace match="regex-pattern">/replacement-uri</replace>` - takes the value of the matched uri and adds an additional match and replaced grouped patterns into a new url pattern. 
-
+   <route id="_initialize" pattern="^/public/images/" is-resource="true">
+      <replace match="images">img</replace>
+   </route>
 ```xml
 [Example Here]
 ```
 
 ##Controller Routes
 
-Controller routes enable URLS to be routed to controller actions.  A controller route is implicitly defined by creating a route and not assigning the `@is-resource` attribute. There is only one subelement that is required to ensure proper routing to a controller called the <default/> option. You must specify the @key attribute to "_controller" and define the routing notation expressed in the form
-`application:controller:action:format`. For example consider the following route below for mapping `/some-value/` or `/some-value` without trailing slash.  The purpose of the route is to execute the default function for a controller.  Since we want the route to be generic to cover all cases we use RegEx groups to extract out the controller name and assign it to the given controller as noted in example below:
+Controller routes enable URLS to be routed to controller actions.  A controller route is implicitly defined by creating a route and not assigning the `@is-resource` attribute. There is only one subelement that is required to ensure proper routing to a controller called the `<default/>` element. You must specify the @key attribute to "_controller" and define the routing notation expressed in the form
+`application:controller:action:format`. For example consider the following route below for mapping `/controller-name/` or `/controller-name` without trailing slash.  The purpose of the route is to execute the default function for a controller.  Since we want the route to be generic to cover all cases we use RegEx groups to extract out the controller name and assign it to the given controller as noted in example below:
 
 ```xml
 <route id="demo_default_index" pattern="^/(\i\c*[^/])/?$" method="">
-  <default key="_controller">demo:$1:index:html</default>
-  <param key="parameter-name">(value or replacement token $1,$2)</param>      
+  <default key="_controller">demo:$1:index:html</default>    
 </route>
 ```
 
+##Mapping URI Parts using `param` element
+
+Often when defining RESTful resource uri's you will want to use parts of the URL to represent parameters passed to your controller by name.  This can be achieved by using the param element in your controller.  The param element allows you to specify the param name using the `@key` attribute and a replacement pattern available from the uri part.  The following example shows a way to map RESTful routes for all controllers where the second part of the uri represents the id to retrieve a document
+
+```xml
+   <route id="controller_rest" pattern="^/(\i\c)*/(\w)*)$" method="get">
+      <default key="_controller">application:$1:get:xml</default>
+      <param key="id">$2</param>
+   </route>
+```
+
+##Constraining routes by method type(POST|GET|PUT|DELETE)
 Optionally you can specify that a route can match a given pattern but be constrained by the method type of the request. So the same url can matched but only if a route specifies the `@method` attribute then that route is selected over a route that matches but does not match the method parameter.
 
 Consider the following route configuration to provide a rest based approach to creating/updating/deleting a resource.  Lets say that we want to map our controllers to use the same uri but vary the http-method to define what action is called.  When creating the uri we want our urls to be 
