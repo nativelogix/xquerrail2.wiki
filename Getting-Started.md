@@ -39,5 +39,7 @@ The XQuerrail framework is encapsulated in a single directory that drives all th
  * `/schemas/` - Provides schema definitions for all configuration files and documentation on the schemas.  This allows some editors to attach to schemas and provide type-ahead support and validation when building config files. 
 
 ### Resource and Public directories
+
+`/resources/`
 XQuerrail provides a default resource directory to store common js, css and img files. The resource directory operate outside of the framework and can pretty much have any type of file or even xquery code.  The `routes.xml` configuration defines which folder(s) serve as resource directories. If you like to call your resource directory as something else like say "public" then you can simply locate the resource route inside the routes.xml to change it to a different folder name.
 
