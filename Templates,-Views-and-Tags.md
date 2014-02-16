@@ -104,20 +104,20 @@ Tags are basically processing-instructions, that are actually converted into fun
 
 `<?controller-stylesheet?>` - Renders the `<link/>` attribute pointing to a css stylesheet resource.  If the file does not exist the tag will not be rendered.
 
-`<?controller-list (class="") (uiclass="") ?>` - Returns a `<ul><li><a href=""/>` element with a list of all controller specified in the application domain.   
+`<?controller-list?>` - Returns a `<ul><li><a href=""/>` element with a list of all controller specified in the application domain.   
 
-###Options
+Options:
 * **@class** - Specifying the @class attribute will filter those controllers that match a given @class attribute are rendered. 
 * **@uiclass** - Specifies the @uiclass adds a class attribute to the `<ul/>` element.
 * **@id** - Adds an @id to the `xml<ul/>`.
 * **@itemclass** - adds an additional @class attribute to each `<li/>` element.
 
-`<?javascript-include?>` - Renders a `<script/>` tag that @src=`{resource-directory}/js/*`.  You only need to match the name and the include file will handle the extension for you<sup>*</sup>.  
+`<?javascript-include?>` - Renders a `<script/>` tag that @src=`{resource-directory}/js/*`.  You only need to match the name and the include file will handle the extension for you<sup>1</sup>.  
 
 `<?stylesheet-include?>` - Renders a `<link/>` tag that @href=`{resource-directory}/css/{filename}`. You only need to match the name and the include file `.css` extension for you.<sup>*</sup>.  
 
 
-**If the resource is nested in a folder under the resource base directory you must return the relative path of the file to the directory.
+> <sup>1</sup>If the resource is nested in a folder under the resource base directory you must return the relative path of the file to the directory.
 
 ###Creating your own application tags
 
