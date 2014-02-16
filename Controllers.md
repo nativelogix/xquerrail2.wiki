@@ -79,20 +79,31 @@ The response library module provides alot of features for outputting content for
 
 ###Data Methods
 `response:set-body($body as item()*)` - Sets the main output value. There are various places to add to the response.
-`response:set-data($data as item()*)` - Sets any specific output data used to possibly render the output.  There is no restriction to what you pass in.
+
+`response:set-data($data as item()*)` - Sets any specific output data used to possibly render the output.  There is no 
+restriction to what you pass in.
+
 `response:set-slot($name, $data)` - A slot is special output directive that is used in rendering/templating engine to override a slot(data placeholder).  
 
 ###Output Methods
+
 `response:add-header($key,$value)` - Adds a response header to the output.
+
 `response:redirect($uri)` - Immediately redirects the response to a url instead of rendering a view.
+
 `response:set-error($code,$message)` - Throws an error with a specific code.
+
 `response:set-code($code)` - Sets the response code for the http response.
+
 `response:flush()` - Just outputs the response map. The response map uses the keys defined in the response library and adds a special key to distinguish the output from a simple map.
 
 ###Context Functions
-`response:set-controller($name) - This call does not change the controller or invoke the controller, it only makes the rendering(engine) switch the context to that controller.  Useful if delegating responsiblity to another controllers view logic.
+`response:set-controller($name)` - This call does not change the controller or invoke the controller, it only makes the rendering(engine) switch the context to that controller.  Useful if delegating responsiblity to another controllers view logic.
+
 `response:set-action($name)` - same as controller but again only changes the name of the context response's action.
+
 `response:set-template($name)` - sets the main template used to render the response.
+
 `response:set-view($name)` - sets the view used to render the response. This allows actions to represent multiple views or vice versa.
 
 ##Best Practices for Controller Logic.
