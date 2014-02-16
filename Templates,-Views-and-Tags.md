@@ -45,10 +45,12 @@ return
 
 
 ##Templates
-Templates are expressed exactly like views but reside in the application template directory.  Templates should be reusable blocks of code that express composition and reuse across your application.  The advantage of using templates is that it allows you to compose smaller templates and combine them together in various ways.
 
-The following example represents a default template that specifies importing other templates and places where all views will be rendered.
+Templates are expressed exactly like views but reside in the application template directory.  Templates should be reusable blocks of code that express composition and reuse across your application.  The advantage of using templates is that it allows you to compose smaller templates and combine them together in various ways. To create a template simply create a file in your template directory using the following convention `{template-name}.{format}.xqy`. 
 
+The following example represents a default template that specifies importing other templates and places where all views will be rendered. 
+
+`/application/templates/main.html.xqy`
 ```xquery
 <html xmlns="http://www.w3.org/1999/xhtml">
   <!--Represents the <head/>-->
@@ -68,8 +70,7 @@ The following example represents a default template that specifies importing oth
 
 ##Tags
 
-
-XQuerrail creates a tag language that is native to xml and xquery by using processing-instructions as its default mechanism.Tags are like widgets that are expressed as custom library modules that implement the tag specification.    XQuerrail provides a number of processing instructions that are built-in such as boolean expressions, sequence processing, and various code evaluation such as xslt rendering.  Each format emits its own set of tags that are specific the type of format you outputting. The built-in tags are as follows for each format
+Tags are basically processing-instructions, that are actually converted into function calls to render output.  XQuerrail provides a number of ***tags*** that are built-in such as boolean expressions, sequence processing, and various code evaluation such as xslt rendering.  Developers can actually implement their own tags that are expressed as custom library modules that implement the tag specification. Each format emits its own set of tags that are specific the type of format you outputting. The built-in tags are as follows for each format
 
 ###Global Tags
 
@@ -109,3 +110,50 @@ XQuerrail creates a tag language that is native to xml and xquery by using proce
 * @class - Specifying the @class attribute in the tag, will allow only those controllers that match a given @class attribute are rendered. 
 
 
+###Creating your own application tags
+
+When the default tags are not enough and you would like to implement your own. A tag is a library module following the naming convention for tags and implement the required tag functions.  The naming convention for tags is `/tags/{tag-name}-tag.xqy`.  There a few functions that can be implemented to support how a tag gets called, but the only tag that is required is the `tag:apply()` function.  The basic structure of a tag module is as follows:
+
+```xquery
+module namespace tag = "http://xquerrail.com/tag";
+import module namespace response = "http://xquerrail.com/response" at "/_framework/response.xqy"
+
+(:Renders the tag:)
+declare function tag:apply(
+	$tag as processing-instruction(), 
+	$response as map:map
+) { ... };
+
+(:Parse the tag into a representation used from a downstream process 
+ such as a posted back value from your tag
+:)
+declare function tag:parse(
+	$tag as processing-instruction(),
+	$request as map:map
+) { ... };
+
+```
+
+The following example reads in the value of the response:body() and outputs it in a `<pre/>` tag.
+
+`/tags/hello-tag.xqy`
+```xquery
+module namespace tag = "http://xquerrail.com/tag";
+import module namespace response = "http://xquerrail.com/response"
+   at "/_framework/response.xqy";
+(:The :)   
+declare function tag:apply($tag as processing-instruction() ,$response as map:map)
+{
+   response:initialize($response),
+   let $mode  := ($_node/@mode,"edit")[1]
+   let $size  := ($_node/@size,"small")[1]
+   let $_ := formbuilder:mode($mode)
+   let $_ := formbuilder:size($size)
+   let $control := formbuilder:form-field(response:model(),fn:data($_node/@name))
+   return
+     if($control) then $control else (xdmp:log(("form:field::",response:model())),<div>Error</div>)
+};
+
+``` 
+
+* Tags are not format specific like templates as you are free to express any output you would like and specify how the output is rendered. 
