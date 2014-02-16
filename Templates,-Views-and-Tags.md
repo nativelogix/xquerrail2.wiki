@@ -96,7 +96,7 @@ Tags are basically processing-instructions, that are actually converted into fun
 
 ###HTML specific tags
 
-`<?title?>` - Renders the title specified in the response:title() function
+**`<?title?>`** - Renders the title specified in the response:title() function
 
 `<?include-metas?>` - Renders the `<meta/>` html elements specified using the response:metas()
 
