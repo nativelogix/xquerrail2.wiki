@@ -4,12 +4,13 @@ In the most basic terms a controller takes information from an incoming request 
 
 Creating a controller is starts by creating a file in your `/application/controller/` directory.  The filename must match the convention `{controller-name}-controller.xqy`.  Also how you define your module namespace is very important as it must start with your application @namespace, followed by `/controller/` and finally the name of your controller (ex. `/app/controller/countryCodes`.  
 ```
-[File Name]
-/app/controller/countries-controller.xqy
-[Module Namespace Header]
+(:/app/controller/countries-controller.xqy:)
+(:Module Namespace Header:)
 module namespace controller = "http://my-application-namespace/controller/my-controller-name";
 ...
-
+(:Any libraries:)
+...
+(:All functions :)
 ```
 The convention allows XQuerrail to properly route requests to your controller actions.  Any differences in the conventions will cause failures to find the module matching your controller definition.  
 
@@ -48,7 +49,7 @@ declare function controller:my-action() {
 
 ##Creating a Response
 
-A response is simply anything you return from your controller actions.  A basic can response can be a direct html output or a response map:map.  The value of using the response library is it allows you to additionally add header, set various response options, such as setting slots(information about templates).  The following example the controller just returns a simple xml representation of the parameter passed from the request.
+A response is simply anything you return from your controller actions.  A basic can response can be a direct xml output or a response map:map.  The value of using the response library is it allows you to additionally add header, set various response options, such as setting slots(information about templates).  The following example the controller just returns a simple xml representation of the parameter passed from the request.
 
 ```xquery 
 /hello/world.xml?name=Bob
@@ -58,10 +59,41 @@ declare function hello:world() {
 };
 ```
 
-##Using the response:* library
+A more complicated example sets various response options.  You will notice that the last value in the sequence is the response:flush() method which basically just returns the map as the output of the controller.  
 
+```xquery
+declare function controller:index()
+{(
+    response:set-controller("default"),
+    response:set-action("index"),
+    response:set-template("main"),
+    response:set-view("index"),
+    response:set-title(fn:concat("Welcome: ",request:user()),
+    response:add-httpmeta("cache-control","public"),
+    response:flush()
+)};
+```
+
+##Using the response:* library
 The response library module provides alot of features for outputting content for various formats.  The response library does not specially generate anything other than a map:map which is then rendered via a rendering engine(see [Rendering Engine|rendering].  The basic output for a response object is the `response:set-body($output)` setter method. Based on the format of the request the appropriate engine will be called to render any view specific or format specific output.
 
+###Data Methods
+`response:set-body($body as item()*)` - Sets the main output value. There are various places to add to the response.
+`response:set-data($data as item()*)` - Sets any specific output data used to possibly render the output.  There is no restriction to what you pass in.
+`response:set-slot($name, $data)` - A slot is special output directive that is used in rendering/templating engine to override a slot(data placeholder).  
+
+###Output Methods
+`response:add-header($key,$value)` - Adds a response header to the output.
+`response:redirect($uri)` - Immediately redirects the response to a url instead of rendering a view.
+`response:set-error($code,$message)` - Throws an error with a specific code.
+`response:set-code($code)` - Sets the response code for the http response.
+`response:flush()` - Just outputs the response map. The response map uses the keys defined in the response library and adds a special key to distinguish the output from a simple map.
+
+###Context Functions
+`response:set-controller($name) - This call does not change the controller or invoke the controller, it only makes the rendering(engine) switch the context to that controller.  Useful if delegating responsiblity to another controllers view logic.
+`response:set-action($name)` - same as controller but again only changes the name of the context response's action.
+`response:set-template($name)` - sets the main template used to render the response.
+`response:set-view($name)` - sets the view used to render the response. This allows actions to represent multiple views or vice versa.
 
 ##Best Practices for Controller Logic.
 
