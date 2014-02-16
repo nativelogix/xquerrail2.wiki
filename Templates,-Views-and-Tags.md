@@ -1,5 +1,3 @@
-#Views, Templates and Tags
-
 When building applications using various formats for output.  You will want to take advantage of XQuerrail's rich composition language and ability to compose output to handle the various output formats your application will require to render.  At a high-level, views and templates use the same underlying structure, except that views are controller specific and templates are reusable blocks of rendering logic that can be re-used.  
 
 
@@ -96,7 +94,7 @@ Tags are basically processing-instructions, that are actually converted into fun
 
 ###HTML specific tags
 
-**`<?title?>`** - Renders the title specified in the response:title() function
+`<?title?>` - Renders the title specified in the response:title() function
 
 `<?include-metas?>` - Renders the `<meta/>` html elements specified using the response:metas()
 
@@ -107,8 +105,19 @@ Tags are basically processing-instructions, that are actually converted into fun
 `<?controller-stylesheet?>` - Renders the `<link/>` attribute pointing to a css stylesheet resource.  If the file does not exist the tag will not be rendered.
 
 `<?controller-list (class="") (uiclass="") ?>` - Returns a `<ul><li><a href=""/>` element with a list of all controller specified in the application domain.   
-* @class - Specifying the @class attribute in the tag, will allow only those controllers that match a given @class attribute are rendered. 
 
+###Options
+* **@class** - Specifying the @class attribute will filter those controllers that match a given @class attribute are rendered. 
+* **@uiclass** - Specifies the @uiclass adds a class attribute to the `<ul/>` element.
+* **@id** - Adds an @id to the `xml<ul/>`.
+* **@itemclass** - adds an additional @class attribute to each `<li/>` element.
+
+`<?javascript-include?>` - Renders a `<script/>` tag that @src=`{resource-directory}/js/*`.  You only need to match the name and the include file will handle the extension for you<sup>*</sup>.  
+
+`<?stylesheet-include?>` - Renders a `<link/>` tag that @href=`{resource-directory}/css/{filename}`. You only need to match the name and the include file `.css` extension for you.<sup>*</sup>.  
+
+
+**If the resource is nested in a folder under the resource base directory you must return the relative path of the file to the directory.
 
 ###Creating your own application tags
 
