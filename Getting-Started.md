@@ -1,6 +1,8 @@
+##Configuring XQuerrail in MarkLogic
+
 Getting started with XQuerrail is pretty straightforward. You will need to configure your MarkLogic Database and Application servers and configure some settingsin your application server.
 
-##Configuring XQuerrail in MarkLogic
+
 ### Installation Instructions
 * Download XQuerrail2 from git.
 * Install into local machine accessible from your MarkLogic install.
@@ -42,4 +44,5 @@ The XQuerrail framework is encapsulated in a single directory that drives all th
 
 `/resources/`
 XQuerrail provides a default resource directory to store common js, css and img files. The resource directory operate outside of the framework and can pretty much have any type of file or even xquery code.  The `routes.xml` configuration defines which folder(s) serve as resource directories. If you like to call your resource directory as something else like say "public" then you can simply locate the resource route inside the routes.xml to change it to a different folder name.
+
 

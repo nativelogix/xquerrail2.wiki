@@ -18,7 +18,7 @@ Views are controller specific main modules that express format specific output. 
 </div>
 ```
 
-* It is important to note that you cannot use tags that are scoped to local data in your view module.  This is due to the fact that the processing of the tags happens in the rendering engine not the view. This is by design as the view should be only specific to rendering output and be simple enough to allow web developers to quickly write views without any xquery expertise.  But in the case you need to, you can just write Plain old XQuery to access locally defined variables.
+> * It is important to note that you cannot use tags that are scoped to local data in your view module.  This is due to the fact that the processing of the tags happens in the rendering engine not the view. This is by design as the view should be only specific to rendering output and be simple enough to allow web developers to quickly write views without any xquery expertise.  But in the case you need to, you can just write Plain old XQuery to access locally defined variables.
 
 To access response information you must import the response library, create a $response variable and initialize the response.in order to access it with values specified from your controller.To access the request you must import the request or use ML built-ins such as `xdmp:get-request-*` functions.  The following view imports the response
 
