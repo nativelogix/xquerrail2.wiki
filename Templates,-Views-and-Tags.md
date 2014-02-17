@@ -5,7 +5,7 @@ When building applications using various formats for output.  You will want to t
 Views are controller specific main modules that express format specific output. To create a view you simply create a file in the `/views/(controller-name)/{controller}.{action}.{format}.xqy`. Once a view is created you simply add your html or xml specific xquery code to render the view.  The output could be a full xquery module or simply some static xhtml/xml output that uses ***tags***.  In the following example, the view uses tags to render simple output from the response
 
 `/controller/hello.html?`
-```xml
+```xquery
 <div xmlns="http://www.w3.org/1999/xhtml">
   <h2><?title?></h2>
   <div class="content">
@@ -17,6 +17,7 @@ Views are controller specific main modules that express format specific output. 
   </div>
 </div>
 ```
+
 * It is important to note that you cannot use tags that are scoped to local data in your view module.  This is due to the fact that the processing of the tags happens in the rendering engine not the view. This is by design as the view should be only specific to rendering output and be simple enough to allow web developers to quickly write views without any xquery expertise.  But in the case you need to, you can just write Plain old XQuery to access locally defined variables.
 
 To access response information you must import the response library, create a $response variable and initialize the response.in order to access it with values specified from your controller.To access the request you must import the request or use ML built-ins such as `xdmp:get-request-*` functions.  The following view imports the response
@@ -35,11 +36,9 @@ return
  <div xmlns="http://www.w3.org/1999/xhtml">
  {$somevar}
  </div>
-
 ```
-* In a future release this requirement may not be necessary as we will automatically populate this via an internal mechanism of the response. 
 
-* The response is passed via an xdmp:invoke call, so the response is passed by value not referene, so changing the response in your view, will not be visible to the engine or other processing.
+> In a future release this requirement may not be necessary as we will automatically populate this via an internal mechanism of the response. The response is passed via an xdmp:invoke call, so the response is passed by value not referene, so changing the response in your view, will not be visible to the engine or other processing.
 
 
 ##Templates
@@ -49,7 +48,7 @@ Templates are expressed exactly like views but reside in the application templat
 The following example represents a default template that specifies importing other templates and places where all views will be rendered. 
 
 `/application/templates/main.html.xqy`
-```xquery
+```xml
 <html xmlns="http://www.w3.org/1999/xhtml">
   <!--Represents the <head/>-->
     <?template name="head"?>
@@ -82,7 +81,7 @@ Tags are basically processing-instructions, that are actually converted into fun
 
 `<?if (expression)?>..<?else?>...<?endif?>` - Provides if/else conditional processing.
 
-`<?echo (expression)?>` - Evaluates the value of the expression contained in the body of the processing-instruction
+`<?echo (expression)?>` - Evaluates the value of the expression contained in the body of the processing-instruction.  This is a very simple way to evaluate any xquery code.
 
 `<?for var="" in=""?>...<?elsefor?>..<?endfor?>` - Provides the ability to iterate over a sequence of values similar to a flwor expression.  Additionally, you can specify an output if the sequence of values is empty.
 
@@ -104,20 +103,20 @@ Tags are basically processing-instructions, that are actually converted into fun
 
 `<?controller-stylesheet?>` - Renders the `<link/>` attribute pointing to a css stylesheet resource.  If the file does not exist the tag will not be rendered.
 
-`<?controller-list?>` - Returns a `<ul><li><a href=""/>` element with a list of all controller specified in the application domain.   
+`<?controller-list (class="") (uiclass="") ?>` - Returns a `<ul><li><a href=""/>` element with a list of all controller specified in the application domain.   
 
-Options:
+**Options**
 * **@class** - Specifying the @class attribute will filter those controllers that match a given @class attribute are rendered. 
 * **@uiclass** - Specifies the @uiclass adds a class attribute to the `<ul/>` element.
 * **@id** - Adds an @id to the `xml<ul/>`.
 * **@itemclass** - adds an additional @class attribute to each `<li/>` element.
 
-`<?javascript-include?>` - Renders a `<script/>` tag that @src=`{resource-directory}/js/*`.  You only need to match the name and the include file will handle the extension for you<sup>1</sup>.  
+`<?javascript-include?>` - Renders a `<script/>` tag that @src=`{resource-directory}/js/*`.  You only need to match the name and the include file will handle the extension for you<sup>*</sup>.  
 
 `<?stylesheet-include?>` - Renders a `<link/>` tag that @href=`{resource-directory}/css/{filename}`. You only need to match the name and the include file `.css` extension for you.<sup>*</sup>.  
 
 
-> <sup>1</sup>If the resource is nested in a folder under the resource base directory you must return the relative path of the file to the directory.
+**If the resource is nested in a folder under the resource base directory you must return the relative path of the file to the directory.
 
 ###Creating your own application tags
 
