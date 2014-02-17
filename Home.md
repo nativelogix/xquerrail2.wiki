@@ -2,14 +2,14 @@
 
 ##Tutorials and Guides
 
-* [Getting Started](Getting-Started.md)
-* [Configuring your application](Application.md)
-* [Routes and Routing](Routing.md)
-* [Interceptors](Interceptors.md)
-* [Controllers](Controller.md)
-* [Domains, Models and Scaffolding](Domain-Models-Scaffolding.md)
-* [Views, Templates, and Tags](Views-Templates-Tags.md)
-* [Helper Libraries](./Helpers.md)
+* [[Getting Started|Getting-Started]]
+* [Configuring your application](Application)
+* [Routes and Routing](Routing)
+* [Interceptors](Interceptors)
+* [Controllers](Controller)
+* [Domains, Models and Scaffolding](Domain-Models-Scaffolding)
+* [Views, Templates, and Tags](Views-Templates-Tags)
+* [Helper Libraries](./Helpers)
 
 
 ##API
