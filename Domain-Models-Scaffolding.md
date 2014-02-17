@@ -1,0 +1,1 @@
+XQuerrail provides a declarative way to scaffold application administration.
