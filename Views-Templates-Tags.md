@@ -48,6 +48,7 @@ Templates are expressed exactly like views but reside in the application templat
 The following example represents a default template that specifies importing other templates and places where all views will be rendered. 
 
 `/application/templates/main.html.xqy`
+
 ```xml
 <html xmlns="http://www.w3.org/1999/xhtml">
   <!--Represents the <head/>-->
@@ -149,7 +150,7 @@ The following example reads in the value of the response:body() and outputs it i
 module namespace tag = "http://xquerrail.com/tag";
 import module namespace response = "http://xquerrail.com/response"
    at "/_framework/response.xqy";
-(:The :)   
+(:Initialize the response and apply the tag:)   
 declare function tag:apply($tag as processing-instruction() ,$response as map:map)
 {
    response:initialize($response),
@@ -159,7 +160,9 @@ declare function tag:apply($tag as processing-instruction() ,$response as map:ma
    let $_ := formbuilder:size($size)
    let $control := formbuilder:form-field(response:model(),fn:data($_node/@name))
    return
-     if($control) then $control else (xdmp:log(("form:field::",response:model())),<div>Error</div>)
+     if($control) 
+     then $control 
+     else (xdmp:log(("form:field::",response:model())),<div>Error</div>)
 };
 
 ``` 

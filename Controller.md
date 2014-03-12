@@ -3,15 +3,17 @@ In the most basic terms a controller takes information from an incoming request 
 ##Configuring your first controller
 
 Creating a controller is starts by creating a file in your `/application/controller/` directory.  The filename must match the convention `{controller-name}-controller.xqy`.  Also how you define your module namespace is very important as it must start with your application @namespace, followed by `/controller/` and finally the name of your controller (ex. `/app/controller/countryCodes`.  
-```
+
+```xquery
 (:/app/controller/countries-controller.xqy:)
 (:Module Namespace Header:)
 module namespace controller = "http://my-application-namespace/controller/my-controller-name";
 ...
 (:Any libraries:)
 ...
-(:All functions :)
+(:All functions:)
 ```
+
 The convention allows XQuerrail to properly route requests to your controller actions.  Any differences in the conventions will cause failures to find the module matching your controller definition.  
 
 Your first controller will require a few imports to ensure all request/responses managed by your controller functions can see the global scope, but not necessarily a requirement.  Your actions do not take arguments as all arguments are passed via the request object. So it makes your code modular enough to accept new parameters without having to change your action signature.
