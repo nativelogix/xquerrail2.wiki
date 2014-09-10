@@ -12,21 +12,84 @@ There are 2 concerns that are available to distinguish beteween html and rest ba
 ##/{controller}/post.(json|xml)
 Methods :  (GET, POST)
   
-Returns an model instance by its key field
+Creates a new document based on a post body in either json or xml.
 
 ###Query Parameters:
 `body` a body that is structured according to the domain model.  The response body can either be an xml or json.
+
+```
+/countries/post.json
+[Header :Content-Type application/json]
+{
+  code:'KB',
+  displayName : 'Kurblakistan',
+  aliasCode : [
+    "Evil Nation"
+  ]
+}
+```
+####JSON
+```
+{
+    "uuid": "72434cdd-e987-bb58-7c3e-c75e52c7f35894c437bf",
+    "create-user": "admin",
+    "created": "2014-09-10T08:46:13.046-04:00",
+    "code": "KB",
+    "displayName": "Kurblakistan",
+    "aliasCode": [
+        "Evil Nation",
+        "666"
+    ],
+    "locale": {
+        "text": "",
+        "id": "",
+        "type": ""
+    }
+}
+```
 
 ---
 
 ##/{controller}/put.(json|xml)
 Methods :  (GET, POST)
-  
-Returns an model instance by its key field
+Updates new document based on a post body in either json or xml.  The body must have the identity or key field defined or system will throw exception that document does not exist
 
+###
 ###Query Parameters:
-`body` a body that is structured according to the domain model.  The response body can either be an xml or json.
+* `partial=` Set whether the update is a partial update.  This is mode is helpful when updating a subset of the instance fields 
+* `body` a body that is structured according to the domain model.  The response body can either be an xml or json.
 
+####Example
+```
+/countries/put.json
+[Header :Content-Type application/json]
+{
+  code:'KB',
+  displayName : 'Kurblakistan',
+  aliasCode : [
+    "Evil Nation"
+  ]
+}
+```
+####JSON
+```
+{
+    "uuid": "72434cdd-e987-bb58-7c3e-c75e52c7f35894c437bf",
+    "create-user": "admin",
+    "created": "2014-09-10T08:46:13.046-04:00",
+    "code": "KB",
+    "displayName": "Kurblakistan",
+    "aliasCode": [
+        "Evil Nation",
+        "666"
+    ],
+    "locale": {
+        "text": "",
+        "id": "",
+        "type": ""
+    }
+} 
+```
 ---
 
 ##/{controller}/get.(json|xml)
@@ -35,20 +98,43 @@ Methods :  (GET, POST)
 Returns an model instance by its key field
 
 ###Query Parameters:
-`{keyField}=` The keyfield is defined on the model definition as either a <model/> @key or @keyLabel property field>.
+`{keyField}=` The keyfield is defined on the model definition as either a `<model/>` `@key` or `@keyLabel` property field.
 
+####Example:
+```
+/countries/get.json?uuid=72434cdd-e987-bb58-7c3e-c75e52c7f35894c437bf
+```
+####JSON
+```
+{
+    "uuid": "72434cdd-e987-bb58-7c3e-c75e52c7f35894c437bf",
+    "create-user": "admin",
+    "created": "2014-09-10T08:46:13.046-04:00",
+    "code": "KB",
+    "displayName": "Kurblakistan",
+    "aliasCode": [
+        "Evil Nation",
+        "666"
+    ],
+    "locale": {
+        "text": "",
+        "id": "",
+        "type": ""
+    }
+} 
+```
 
 ##/{controller}/delete.(json|xml)
 Methods :  (GET, POST, DELETE)
   
 Returns an model instance by its key field
 
-###Query Parameters:
-`{keyField}=` The keyfield is defined on the model definition as either a <model/> @key or @keyLabel property field>.
+####Query Parameters:
+`{keyField}=` The keyfield is defined on the model definition as either a `<model/>` `@key` or `@keyLabel` property field>.
 
-Ex
+####Example
 ```
-[DELETE|GET|POST]/countries/delete.json?uuid=CA
+/countries/delete.json?uuid=72434cdd-e987-bb58-7c3e-c75e52c7f35894c437bf
 ```
 
 
@@ -63,13 +149,11 @@ Methods :  (GET, POST)
 Returns a paged list result from a controller endpoint.
 
 ###Query Parameters:
-
 #### Pagination:
 * `rows=`  Number of results to return `(Default:50)`
 * `page=`  Sets the return of the nth records defined from the start `(Default:1)`
 * `start=` start to return from index `(Default:1)`
 * `all=`   Returns all the results if the list.
-
 #### Sorting:
 * `sidx=`  Returns the sort order of the list.
 * `sord=`  Returns the default order of the search result.
@@ -146,7 +230,6 @@ Returns a list of suggestions based on search configuration
 
 ###Query Parameters:
 #### General:
-
 #### Sorting:
 * `sidx=`  Returns the sort order of the list.
 * `sord=`  Returns the default order of the search result.
@@ -331,3 +414,27 @@ Returns the form element of fields without any template outer content.
 ####Query Parameters:
 * `_debug=`   Returns debug output to evaluate issues with the page or request/response`
 
+###/{controller}/binary(json|xml)
+
+
+````
+
+<model name="resource" label="Resources" extends="base" persistence="directory" key="uuid" keyLabel="uuid">
+    <directory>/resources/</directory>
+     <element name="fileName" type="string"></element>
+     <element name="resourceFile" type="binary" fileURI="/resources/images/$(uuid)/binary"/>
+  </model>
+```
+```
+http://localhost:9100/resource/binary.xml?uuid=f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa&name=resourceFile
+```
+
+```xml
+<resource>
+    <uuid>f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa</uuid>
+    ...
+    <resourceFile type="binary" content-type="image/jpeg" filename="Jellyfish.jpg" filesize="775702">
+    /resources/images/f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa/binary
+    </resourceFile>
+</resource>
+```
