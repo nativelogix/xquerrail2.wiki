@@ -144,6 +144,7 @@ Returns a list of suggestions based on search configuration
 
 ###Query Parameters:
 #### General:
+
 #### Sorting:
 * `sidx=`  Returns the sort order of the list.
 * `sord=`  Returns the default order of the search result.
