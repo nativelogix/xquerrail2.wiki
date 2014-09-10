@@ -63,11 +63,13 @@ Methods :  (GET, POST)
 Returns a paged list result from a controller endpoint.
 
 ###Query Parameters:
+
 #### Pagination:
 * `rows=`  Number of results to return `(Default:50)`
 * `page=`  Sets the return of the nth records defined from the start `(Default:1)`
 * `start=` start to return from index `(Default:1)`
 * `all=`   Returns all the results if the list.
+
 #### Sorting:
 * `sidx=`  Returns the sort order of the list.
 * `sord=`  Returns the default order of the search result.
@@ -144,6 +146,7 @@ Returns a list of suggestions based on search configuration
 
 ###Query Parameters:
 #### General:
+
 #### Sorting:
 * `sidx=`  Returns the sort order of the list.
 * `sord=`  Returns the default order of the search result.
