@@ -319,19 +319,128 @@ Returns a list of suggestions based on search configuration. The parameters foll
 ```
 ####XML
 ```xml
-<s>
-    <t>uuid:</t>
-    <t>create-user:</t>
-    <t>created:</t>
-    <t>code:</t>
-    <t>displayName:</t>
-    <t>aliasCode:</t>
-    <t>locale:</t>
-    <t>sort:</t>
-</s>
+    <s>
+        <t>uuid:</t>
+        <t>create-user:</t>
+        <t>created:</t>
+        <t>code:</t>
+        <t>displayName:</t>
+        <t>aliasCode:</t>
+        <t>locale:</t>
+        <t>sort:</t>
+    </s>
 ```
 
 ---
+
+###/{controller}/schema.(json|xml)
+####Methods : (POST|GET)
+
+Returns the schema definition of a model
+
+####Examples:
+```
+/**/
+/countries/schema.json
+```
+####JSON
+```
+{"model": {
+    "name": "country",
+    "label": "Countries",
+    "persistence": "document",
+    "extends": "lookupBase",
+    "key": "uuid",
+    "keyLabel": "code",
+    "class": "lookup",
+    "navigation": {
+        "importable": "true",
+        "exportable": "true",
+        "sortField": "displayName",
+        "sortable": "true",
+        "sortOrder": "ascending"
+    },
+    "document": {
+        "uri": "/lookup/countries.xml",
+        "root": "countries"
+    },
+    "fields": [
+        {
+            "__type": "element",
+            "keyId": "code__c4ecba5df2f75de24da4d0bce4d2186c",
+            "keyName": "code",
+            "name": "code",
+            "type": "string",
+            "label": "Code",
+            "navigation": {
+                "sortable": "true",
+                "newable": "true",
+                "editable": "false",
+                "exportable": "true",
+                "suggestable": "true"
+            },
+            "constraint": {"required": "true"},
+            "ui": {"colWidth": "400"}
+        },
+        {
+            "__type": "element",
+            "keyId": "displayName__4fd27f130c350f2c4d13745ac39c171a",
+            "keyName": "displayName",
+            "name": "displayName",
+            "type": "string",
+            "label": "Display Name",
+            "navigation": {
+                "sortable": "true",
+                "exportable": "true",
+                "suggestable": "true",
+                "searchable": "true"
+            },
+            "ui": {"colWidth": "400"}
+        },
+        {
+            "__type": "element",
+            "keyId": "aliasCode__8b88aa3344e571e74422f2fb81a93c62",
+            "keyName": "aliasCode",
+            "name": "aliasCode",
+            "type": "string",
+            "label": "Alias Code",
+            "occurrence": "*",
+            "navigation": {"exportable": "true"},
+            "ui": {"colWidth": "600"}
+        },
+        {
+            "__type": "element",
+            "keyId": "locale__4e5fa4e19428554708e863d00d1f0ff7",
+            "keyName": "locale",
+            "name": "locale",
+            "type": "reference",
+            "reference": "model:locale:reference",
+            "label": "Locale",
+            "options": [
+                {
+                    "label": "de",
+                    "value": "ced06a48-98a2-1775-e8f6-517c20cf99a434b60675"
+                },
+                {
+                    "label": "en",
+                    "value": "d3ccb106-c111-4164-e071-1a369be9a10fd31e72d8"
+                },
+                {
+                    "label": "en-gb",
+                    "value": "74ef1396-ace5-5fb1-2713-4bb018bd146971dbe3d2"
+                }
+            ]
+        }
+    ],
+    "optionlists": [],
+    "controller": {
+        "name": "countries",
+        "model": "country",
+        "label": "Country",
+        "class": "lookup"
+    }
+}}
+```
 
 ##HTML Services
 
@@ -415,26 +524,39 @@ Returns the form element of fields without any template outer content.
 * `_debug=`   Returns debug output to evaluate issues with the page or request/response`
 
 ###/{controller}/binary(json|xml)
+Methods : (GET,POST)
 
+Returns the binary output of the field definition.  Since files can have multiple binary fields you must call the binary representation by its field name.
 
-````
+####Parameters 
+* `{key field}=`          The field defined as the key or identity of the model.
+* `{binary field name}=`  Name of the binary field to retrieve. 
 
+####Example
+Consider the definition of the following domain model.  A POST to `/resource/save.html` with multipart/mime for JellyFish.jpg will add binary and create the appropriate reference.
+
+```xml
+<!--Model Definition-->
 <model name="resource" label="Resources" extends="base" persistence="directory" key="uuid" keyLabel="uuid">
     <directory>/resources/</directory>
      <element name="fileName" type="string"></element>
      <element name="resourceFile" type="binary" fileURI="/resources/images/$(uuid)/binary"/>
   </model>
 ```
-```
-http://localhost:9100/resource/binary.xml?uuid=f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa&name=resourceFile
-```
 
+The Resource output is a graph with resourceFile set to JellyFish.jpg.  The binary is stored under the URI defined by the `fileURI` attribute
 ```xml
 <resource>
     <uuid>f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa</uuid>
     ...
     <resourceFile type="binary" content-type="image/jpeg" filename="Jellyfish.jpg" filesize="775702">
-    /resources/images/f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa/binary
+        /resources/images/f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa/binary
     </resourceFile>
 </resource>
 ```
+To Extract the binary
+#####Examples URI:
+```
+http://localhost:9100/resource/binary.xml?uuid=f8c733ab-9257-62e7-c7d8-438ad918a035b34b52fa&name=resourceFile
+```
+
