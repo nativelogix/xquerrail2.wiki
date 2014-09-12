@@ -11,4 +11,5 @@
 * [[Views, Templates, and Tags|Views-Templates-Tags]]
 * [[Helper Libraries|Helpers]]
 * [[Extensions|Extensions]]
+* [[Base Controller Functions|Base-Controller-Functions]]
 
